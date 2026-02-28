@@ -37,6 +37,7 @@ public class BlockBreakListener implements Listener {
         }
 
     }
+    @EventHandler
     public void onCatchFish(PlayerFishEvent event) {
         Player player = event.getPlayer();
         UUID uuid = event.getPlayer().getUniqueId();

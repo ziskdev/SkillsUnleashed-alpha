@@ -25,10 +25,10 @@ public class MenuListener implements Listener {
         if (item == null || !item.hasItemMeta()) return;
 
         PlayerProfile profile = plugin.getPlayerProfiles().computeIfAbsent(player.getUniqueId(), k -> new PlayerProfile());
-        if(event.getView().getTitle().equals("Skills Menu") ||
-                (event.getView().getTitle().equals("Foraging Levels") ||
+        if(event.getView().getTitle().contains("Skills Menu") ||
+                (event.getView().getTitle().contains("Foraging Levels") ||
                         (event.getView().getTitle().contains("Mining Levels") ||
-                                (event.getView().getTitle().equals("Combat Levels"))))){
+                                (event.getView().getTitle().contains("Combat Levels"))))){
 
             event.setCancelled(true);
 
@@ -41,7 +41,7 @@ public class MenuListener implements Listener {
                 SkillsMenu.miningLevelsMenu(player, profile, event, 1);
             }
             if(type == Material.IRON_AXE){
-                SkillsMenu.foragingLevelsMenu(player, profile, event);
+                SkillsMenu.foragingLevelsMenu(player, profile, event, 1);
             }
             if(type == Material.IRON_SWORD){
                 SkillsMenu.combatLevels(player, profile, event);
@@ -67,6 +67,30 @@ public class MenuListener implements Listener {
                 if(item.getType() == Material.PAPER && name.contains("Previous")){
                     if(currentPage > 1){
                         SkillsMenu.miningLevelsMenu(player, profile, event, currentPage - 1);
+                    } else {
+                        player.sendMessage(ChatColor.RED + "You are already on the first page!");
+                    }
+
+                }
+            }
+
+            if(title.contains("Foraging Levels")){
+                event.setCancelled(true);
+
+                int foragingCurrentPage = 1;
+                try{
+                    foragingCurrentPage = Integer.parseInt(title.split("Page ")[1]);
+                } catch(Exception e){
+
+                }
+
+                if (item.getType() == Material.PAPER && name.contains("Next")){
+                    SkillsMenu.foragingLevelsMenu(player, profile, event, foragingCurrentPage + 1);
+                }
+
+                if(item.getType() == Material.PAPER && name.contains("Previous")){
+                    if(foragingCurrentPage > 1){
+                        SkillsMenu.foragingLevelsMenu(player, profile, event, foragingCurrentPage - 1);
                     } else {
                         player.sendMessage(ChatColor.RED + "You are already on the first page!");
                     }

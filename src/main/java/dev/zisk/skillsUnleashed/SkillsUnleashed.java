@@ -48,6 +48,8 @@ public final class SkillsUnleashed extends JavaPlugin {
             getConfig().set("players." + uuid + ".foragingLevel", profile.foragingLevel);
             getConfig().set("players." + uuid + ".combatLevel", profile.combatLevel);
             getConfig().set("players." + uuid + ".combatXP", profile.combatXP);
+            getConfig().set("players." + uuid + ".fishingLevel", profile.fishingLevel);
+            getConfig().set("players." + uuid + ".fishingXP", profile.fishingXP);
         }
         saveConfig();
         }
@@ -63,6 +65,8 @@ public final class SkillsUnleashed extends JavaPlugin {
             profile.foragingXP = getConfig().getDouble("players." + key + ".foragingXP");
             profile.combatLevel = getConfig().getInt("players." + key + ".combatLevel");
             profile.combatXP = getConfig().getDouble("players." + key + ".combatXP");
+            profile.fishingLevel = getConfig().getInt("players." + key + ".fishingLevel");
+            profile.fishingXP =  getConfig().getDouble("players." + key + ".fishingXP");
 
 
             playerProfiles.put(uuid, profile);

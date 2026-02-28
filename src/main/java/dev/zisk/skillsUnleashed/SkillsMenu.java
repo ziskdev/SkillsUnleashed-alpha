@@ -33,7 +33,6 @@ public class SkillsMenu {
         //MINING SECTION
         ItemStack miningIcon = new ItemStack(Material.IRON_PICKAXE);
         ItemMeta miningMeta = miningIcon.getItemMeta();
-        miningMeta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES);
 
         if (miningMeta != null) {
             miningMeta.setDisplayName("MINING SKILL");
@@ -47,9 +46,10 @@ public class SkillsMenu {
 
             miningMeta.setLore(lore);
             miningIcon.setItemMeta(miningMeta);
+            miningMeta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES);
         }
 
-        baseMenu.setItem(13, miningIcon);
+        baseMenu.setItem(12, miningIcon);
 
         player.openInventory(baseMenu);
 
@@ -170,19 +170,12 @@ public class SkillsMenu {
         }
 
         List<Integer> pathSlots = List.of(
-                // Column 0: Go DOWN
                 0, 9, 18, 27, 36, 45,
-                // Short horizontal connector at the bottom (skip column 1)
                 46, 47,
-                // Column 2: Go UP
                 38, 29, 20, 11, 2,
-                // Short horizontal connector at the top (skip column 3)
                 3, 4,
-                // Column 4: Go DOWN
                 13, 22, 31, 40, 49,
-                // Short horizontal connector at the bottom (skip column 5)
                 50, 51,
-                // Column 6: Go UP
                 42, 33, 24, 15, 6
         );
 
@@ -208,38 +201,56 @@ public class SkillsMenu {
         player.openInventory(levelsMenu);
     }
 
-    public static void foragingLevelsMenu(Player player, PlayerProfile profile, InventoryClickEvent event) {
+    public static void foragingLevelsMenu(Player player, PlayerProfile profile, InventoryClickEvent event, int page) {
 
-        Inventory foragingLevelsMenu = Bukkit.createInventory(null, 54, "Foraging Levels");
+        Inventory foragingLevelsMenu = Bukkit.createInventory(null, 54, "Foraging Levels Page " + page);
 
         for (int i = 0; i < 54; i++) {
             foragingLevelsMenu.setItem(i, createItem(Material.GRAY_STAINED_GLASS_PANE, " "));
         }
 
         List<Integer> pathSlots = List.of(
-                // Column 0: Go DOWN
                 0, 9, 18, 27, 36, 45,
-                // Short horizontal connector at the bottom (skip column 1)
                 46, 47,
-                // Column 2: Go UP
                 38, 29, 20, 11, 2,
-                // Short horizontal connector at the top (skip column 3)
                 3, 4,
-                // Column 4: Go DOWN
                 13, 22, 31, 40, 49,
-                // Short horizontal connector at the bottom (skip column 5)
                 50, 51,
-                // Column 6: Go UP
-                42, 33, 24, 15, 6,
-                // Short horizontal connector at the top (skip column 7)
-                7, 8,
-                // Column 8: Go DOWN
-                17, 26, 35, 44, 53
+                42, 33, 24, 15, 6
         );
+        List<String> nextPageForagingLore = new ArrayList<>();
+        nextPageForagingLore.add("");
+        nextPageForagingLore.add("GO TO NEXT PAGE");
+
+        List<String> previousPageForagingLore = new ArrayList<>();
+        previousPageForagingLore.add("");
+        previousPageForagingLore.add("GO TO PREVIOUS PAGE");
+
+
+        ItemStack nextPageForaging = new ItemStack(Material.PAPER);
+        ItemMeta nextPageForagingMeta = nextPageForaging.getItemMeta();
+        ItemStack previousForagingPage = new ItemStack(Material.PAPER);
+        ItemMeta previousPageForagingMeta = previousForagingPage.getItemMeta();
+        if (nextPageForaging != null) {
+            nextPageForagingMeta.setDisplayName("§aNext Page");
+            nextPageForagingMeta.setLore(nextPageForagingLore);
+            nextPageForaging.setItemMeta(nextPageForagingMeta);
+        }
+        if (previousPageForagingMeta != null) {
+            previousPageForagingMeta.setDisplayName("§aPrevious Page");
+            previousPageForagingMeta.setLore(previousPageForagingLore);
+            previousForagingPage.setItemMeta(previousPageForagingMeta);
+        }
+
+        foragingLevelsMenu.setItem(26, nextPageForaging);
+        if(page > 1){
+            foragingLevelsMenu.setItem(35, previousForagingPage);
+        }
+        int startLevelOffset = (page - 1) * pathSlots.size();
 
         for (int i = 0; i < pathSlots.size(); i++) {
             int slot = pathSlots.get(i);
-            int levelRequirement = i + 1;
+            int levelRequirement = startLevelOffset + i + 1;
 
             Material glassType;
             String colorCode;
@@ -277,23 +288,14 @@ public class SkillsMenu {
             combat.setItemMeta(combatMeta);
         }
         List<Integer> pathSlots = List.of(
-                // Column 0: Go DOWN
                 0, 9, 18, 27, 36, 45,
-                // Short horizontal connector at the bottom (skip column 1)
                 46, 47,
-                // Column 2: Go UP
                 38, 29, 20, 11, 2,
-                // Short horizontal connector at the top (skip column 3)
                 3, 4,
-                // Column 4: Go DOWN
                 13, 22, 31, 40, 49,
-                // Short horizontal connector at the bottom (skip column 5)
                 50, 51,
-                // Column 6: Go UP
                 42, 33, 24, 15, 6,
-                // Short horizontal connector at the top (skip column 7)
                 7, 8,
-                // Column 8: Go DOWN
                 17, 26, 35, 44, 53
         );
         for (int i = 0; i < pathSlots.size(); i++) {
@@ -335,23 +337,14 @@ public class SkillsMenu {
             fishing.setItemMeta(fishingMeta);
         }
         List<Integer> pathSlots = List.of(
-                // Column 0: Go DOWN
                 0, 9, 18, 27, 36, 45,
-                // Short horizontal connector at the bottom (skip column 1)
                 46, 47,
-                // Column 2: Go UP
                 38, 29, 20, 11, 2,
-                // Short horizontal connector at the top (skip column 3)
                 3, 4,
-                // Column 4: Go DOWN
                 13, 22, 31, 40, 49,
-                // Short horizontal connector at the bottom (skip column 5)
                 50, 51,
-                // Column 6: Go UP
                 42, 33, 24, 15, 6,
-                // Short horizontal connector at the top (skip column 7)
                 7, 8,
-                // Column 8: Go DOWN
                 17, 26, 35, 44, 53
         );
         for (int i = 0; i < pathSlots.size(); i++) {
